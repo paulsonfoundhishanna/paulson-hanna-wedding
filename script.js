@@ -34,7 +34,13 @@ async function pauseMusic() {
   musicBtn.classList.remove("playing");
 }
 
+// always start at the top: don't restore an old scroll position behind the opener
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.scrollTo(0, 0);
+
 document.getElementById("openBtn").addEventListener("click", () => {
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  window.scrollTo(0, 0);
   opener.classList.add("gone");
   document.body.classList.remove("locked");
   document.body.classList.add("opened");
